@@ -1106,7 +1106,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MosquitoSpawner
   Mosquito: {fileID: 4320696417916125588, guid: 82fa8d6ab515c624b8b3c664df8e348e, type: 3}
-  spawnInterval: 1.5
+  spawnInterval: 0.5
   minX: -5
   maxX: 5
   minY: -3

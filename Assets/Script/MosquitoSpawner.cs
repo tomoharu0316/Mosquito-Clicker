@@ -6,7 +6,7 @@ public class MosquitoSpawner : MonoBehaviour
     public GameObject Mosquito;
 
     // 蚊が新しく湧く間隔（秒）
-    public float spawnInterval = 1.5f;
+    public float spawnInterval = 0.5f;
 
     // 蚊が湧く3D空間の範囲
     public float minX = -5f;
