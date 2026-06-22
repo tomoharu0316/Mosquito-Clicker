@@ -8,8 +8,18 @@ public class ScoreManager : MonoBehaviour
 
     // 実際の点数を記憶しておく変数
     private int score = 0;
+    public int Score
+    {
+        // 読み込み時は、奥にある実際の点数（_score）を返す
+        get => score;
+        // 外部から値が書き換えられたら、点数を更新して画面のUIも自動で書き換える
+        set
+        {
+            score = value;
+            UpdateScoreUI();
+        }
+    }
 
-  
     [SerializeField] private TextMeshProUGUI scoreText;
 
     void Awake()

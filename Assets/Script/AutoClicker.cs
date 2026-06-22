@@ -1,8 +1,7 @@
 using System.Collections;
 using UnityEngine;
-using TMPro; // TextMeshProを使用するために必要です
-using UnityEngine.UI; // ボタンコンポーネントを制御するために必要です
-
+using TMPro;
+using UnityEngine.UI;
 public class AutoClicker : MonoBehaviour
 {
     [SerializeField]
@@ -47,9 +46,38 @@ public class AutoClicker : MonoBehaviour
         UpdateSpeedUI(); // ゲーム開始時に最初のクリック速度を画面に表示します
     }
 
+    private void Update()
+    {
+        UpdateButtonInteractable();
+    }
+
+    private void UpdateButtonInteractable()
+    {
+        if (_upgradeButton is null) return;
+
+        // すでに限界まで加速しているなら、ボタンは強制的に押せなくする
+        if (_isActive && _intervalSeconds <= _minIntervalSeconds)
+        {
+            _upgradeButton.interactable = false;
+            return;
+        }
+
+        // ScoreManager.Instance.Score から現在のスコアを確認
+        int _currentScore = ScoreManager.instance.Score;
+
+        // 現在のスコアが必要スコア（_targetScore）以上ならボタンをONに、足りなければOFF（グレーアウト）にする
+        _upgradeButton.interactable = (_currentScore >= _targetScore);
+    }
+
     // UIのボタンが押されたときに呼び出される、有効化および加速を行うメソッドです
     public void AccelerateAutoClick()
     {
+        // 現在スコアが目標スコアより上回ってない場合無効
+        if (ScoreManager.instance.Score < _targetScore) return;
+
+        // 購入した分のスコア（コスト）を消費して引く
+        ScoreManager.instance.Score -= Mathf.FloorToInt(_targetScore);
+
         if (!_isActive) // まだ自動クリックが有効化されていない場合の処理です
         {
             _isActive = true; // 状態を有効化（true）に更新します
@@ -59,22 +87,19 @@ public class AutoClicker : MonoBehaviour
                 _autoClickCoroutine = StartCoroutine(AutoClickRoutine()); // 自動クリックのコルーチンを開始し、制御用変数に記憶します
                 Debug.Log($"AutoClicker「有効化されました」現在の間隔: {_intervalSeconds}秒"); // 有効化と初期速度をコンソールに通知します
             }
-
-            UpdateTargetScoreUI(); // 有効化された後に必要スコア表示を更新します
-            UpdateSpeedUI(); // 有効化された後に速度表示を更新します
         }
-        else /*if(_isScore >= _targetScore) // 現在スコアを読み取れるようになった時用の条件式*/
-        {   // すでに有効化されている（2回目以降にボタンが押された）場合の処理です
-            _targetScore = _targetScore * _targetScoreMultiplier; // 次の強化に必要なスコアを倍率に基づいて引き上げます
-
+        else // すでに有効化されている（2回目以降にボタンが押された）場合の処理です
+        {
             // 現在の間隔から設定された秒数を引き、限界値より小さくならないように制限します
             _intervalSeconds = Mathf.Max(_minIntervalSeconds, _intervalSeconds - _speedUpAmount);
 
             Debug.Log($"AutoClicker「加速しました」現在の間隔: {_intervalSeconds}秒"); // 加速した現在の間隔をコンソールに通知します
-
-            UpdateTargetScoreUI(); // スコアや設定が変動したのでUIの表示を更新します
-            UpdateSpeedUI(); // 速度が変動したのでUIの表示を更新します
         }
+
+        _targetScore = _targetScore * _targetScoreMultiplier; // 次の強化に必要なスコアを倍率に基づいて引き上げます
+
+        UpdateTargetScoreUI(); // スコアや設定が変動したのでUIの表示を更新します
+        UpdateSpeedUI(); // 速度が変動したのでUIの表示を更新します
     }
 
     // 必要スコア（コスト）の表示を最新の状態に更新するメソッドです
