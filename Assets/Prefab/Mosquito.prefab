@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 3974798990051662031}
   - component: {fileID: 4502777940192613209}
   - component: {fileID: 8567329836251619627}
-  - component: {fileID: 9037766287282021346}
+  - component: {fileID: 8435794155320014487}
   m_Layer: 0
   m_Name: Mosquito
   m_TagString: Untagged
@@ -68,7 +68,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 93fa2b8155eccc14db296190ab583f65, type: 2}
+  - {fileID: 2100000, guid: 35aa495b01a4fb9498af3973ca0d5fcb, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -113,7 +113,7 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &9037766287282021346
+--- !u!114 &8435794155320014487
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -122,6 +122,6 @@ MonoBehaviour:
   m_GameObject: {fileID: 4320696417916125588}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c3ae07f465d6100499600e3825b567bb, type: 3}
+  m_Script: {fileID: 11500000, guid: 5d43a03623e7d7342989575592c981f2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Assembly-CSharp::BombMosquito
